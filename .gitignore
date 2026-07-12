@@ -1,0 +1,13 @@
+/node_modules
+/.next
+/out
+*.log
+*.tsbuildinfo
+# Variables locales y de producción (pueden contener secretos)
+.env
+.env.local
+.env.production
+.env*.local
+.env*
+!.env.example
+.DS_Store
