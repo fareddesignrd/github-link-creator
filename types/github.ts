@@ -18,6 +18,8 @@ export type ConnectedRepository = RepositoryConfig & {
   id: string;
   htmlUrl: string;
   connectedAt: string;
+  private: boolean;
+  visibility?: string;
 };
 
 export type RepositoryDetails = {
@@ -26,6 +28,8 @@ export type RepositoryDetails = {
   repository: string;
   defaultBranch: string;
   htmlUrl: string;
+  private: boolean;
+  visibility?: string;
 };
 
 export type RepositoryItem = {

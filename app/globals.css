@@ -72,6 +72,10 @@ footer { display:flex; justify-content:center; flex-wrap:wrap; gap:6px 18px; pad
 .repo-main { min-width:0; padding:5px 7px; background:transparent; text-align:left; }
 .repo-main strong, .repo-main span { display:block; overflow:hidden; text-overflow:ellipsis; }
 .repo-main span { margin-top:3px; color:var(--muted); font-size:11px; }
+.visibility-badge { display:inline-flex!important; width:auto!important; margin:0 0 0 7px!important; padding:3px 7px; border-radius:999px; font-size:10px!important; font-weight:800; letter-spacing:.2px; line-height:1; text-transform:uppercase; vertical-align:middle; }
+.visibility-badge.public { background:#dcf5eb; color:#126e5d!important; }
+.visibility-badge.private { background:#fff0d6; color:#8a5a08!important; }
+.private-warning { margin:0; padding:12px 14px; border:1px solid #efd7a8; border-radius:9px; background:#fffaf0; color:#74521a; font-size:12px; line-height:1.5; }
 .connected-row a, .remove { padding:7px; border:0; background:transparent; color:var(--brand-dark); font-size:12px; font-weight:700; text-decoration:none; }
 .remove { color:#a33f3f; }
 .active-selector { display:flex!important; align-items:center; grid-template-columns:auto 210px; }

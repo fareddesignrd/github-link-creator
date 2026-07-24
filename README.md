@@ -33,6 +33,25 @@ GITHUB_TOKEN=
 
 La aplicación funciona sin token, sujeta al límite público de GitHub API.
 
+### Repositorios privados mediante GitHub App
+
+Para habilitar acceso de solo lectura a repositorios privados, crea una GitHub App con el permiso **Repository permissions → Contents: Read-only**, instálala únicamente en los repositorios seleccionados y configura estas variables en Vercel:
+
+```env
+GITHUB_APP_ID=
+GITHUB_APP_PRIVATE_KEY=
+GITHUB_APP_INSTALLATION_ID=
+PRIVATE_ASSET_ACCESS_KEY=
+```
+
+Las tres variables `GITHUB_APP_*` son necesarias para el acceso privado. `PRIVATE_ASSET_ACCESS_KEY` es opcional y se usa para firmar los enlaces internos a archivos privados.
+
+La clave privada puede contener saltos de línea reales o `\n` escapados. Protégela, rótala si se sospecha exposición y nunca subas archivos `.pem`, `.key` o `.env.local` al repositorio.
+
+Los repositorios públicos conservan sus enlaces GitHub Raw y jsDelivr. Esos servicios no ofrecen enlaces públicos utilizables para repositorios privados, por lo que la aplicación sirve esos archivos mediante `/api/github/file`.
+
+Un enlace privado publica el archivo a través de esta aplicación: cualquier persona que conozca la URL puede abrirlo. Configurar `PRIVATE_ASSET_ACCESS_KEY` añade una firma no reversible a cada enlace, pero no sustituye un sistema de usuarios o permisos.
+
 ## Subir a GitHub
 
 Usa la URL real de un repositorio creado por ti:
@@ -62,6 +81,7 @@ La aplicación utiliza rutas internas relativas y no necesita conocer previament
 
 - Generación manual desde rutas y URLs compatibles.
 - Conexión de múltiples repositorios públicos.
+- Acceso de solo lectura a repositorios privados autorizados mediante GitHub App.
 - Explorador de carpetas y archivos con selector de ramas.
 - Persistencia local en el navegador.
 - Enlaces GitHub Raw y jsDelivr CDN.
@@ -69,7 +89,7 @@ La aplicación utiliza rutas internas relativas y no necesita conocer previament
 
 ## Limitaciones actuales
 
-- Los repositorios privados todavía no están soportados.
+- Solo se admiten repositorios privados incluidos en la instalación configurada de la GitHub App.
 - No se suben archivos ni se modifican repositorios.
 - No existen cuentas internas.
 - La configuración local no se sincroniza entre dispositivos.

@@ -13,7 +13,7 @@ export async function GET(request: Request) {
     const path = rawPath ? validateGitHubValue(rawPath, "path") : "";
     const force = url.searchParams.get("refresh") === "1";
     const encodedPath = path.split("/").map(encodeURIComponent).join("/");
-    const response = await githubFetch(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repository)}/contents/${encodedPath}?ref=${encodeURIComponent(branch)}`, force);
+    const response = await githubFetch(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repository)}/contents/${encodedPath}?ref=${encodeURIComponent(branch)}`, { force });
     if (!response.ok) { const issue = githubError(response); return Response.json({ error: issue.message }, { status: issue.status }); }
     const data = await response.json() as GitHubContent[] | GitHubContent;
     if (!Array.isArray(data)) return Response.json({ error: "La ruta seleccionada no es una carpeta." }, { status: 422 });
